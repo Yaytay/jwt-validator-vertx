@@ -6,8 +6,8 @@
 package uk.co.spudsoft.jwtvalidatorvertx.jdk;
 
 import uk.co.spudsoft.jwtvalidatorvertx.JwksHandler;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.node.ObjectNode;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.node.ObjectNode;
 import com.google.common.cache.Cache;
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpHandler;

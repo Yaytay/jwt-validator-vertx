@@ -45,10 +45,10 @@
     <forkCount>1</forkCount>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <jdk.version>11</jdk.version>
-    <jackson.version>2.23.0</jackson.version>
-    <vertx.version>5.2.3</vertx.version>
-    <slf4j.version>2.1.0-alpha1</slf4j.version>
-    <logback.version>1.6.8</logback.version>
+    <jackson.version>[3.3,]</jackson.version>
+    <vertx.version>[5.0.0,]</vertx.version>
+    <slf4j.version>[1.7,)</slf4j.version>
+    <logback.version>[1.2,)</logback.version>
     <junit-jupiter.version>6.1.3</junit-jupiter.version>
     <junit-platform.version>6.1.3</junit-platform.version>
   </properties>
@@ -69,6 +69,12 @@
       <groupId>io.vertx</groupId>
       <artifactId>vertx-web</artifactId>
       <version>${vertx.version}</version>
+      <exclusions>
+        <exclusion>
+          <groupId>com.fasterxml.jackson.core</groupId>
+          <artifactId>*</artifactId>
+        </exclusion>
+      </exclusions>
     </dependency>
     <dependency>
       <groupId>io.vertx</groupId>
@@ -90,7 +96,7 @@
           <artifactId>vertx-auth-common</artifactId>
         </exclusion>
         <exclusion>
-          <groupId>com.fasterxml.jackson.core</groupId>
+          <groupId>tools.jackson.core</groupId>
           <artifactId>jackson-core</artifactId>
         </exclusion>
       </exclusions>
@@ -102,28 +108,23 @@
       <version>${vertx.version}</version>
       <exclusions>
         <exclusion>
-          <groupId>com.fasterxml.jackson.core</groupId>
+          <groupId>tools.jackson.core</groupId>
           <artifactId>jackson-core</artifactId>
         </exclusion>
       </exclusions>
     </dependency>
     <dependency>
-      <groupId>com.fasterxml.jackson.core</groupId>
+      <groupId>tools.jackson.core</groupId>
       <artifactId>jackson-databind</artifactId>
       <version>${jackson.version}</version>
     </dependency>
     <dependency>
-      <groupId>com.fasterxml.jackson.datatype</groupId>
-      <artifactId>jackson-datatype-jsr310</artifactId>
-      <version>${jackson.version}</version>
-    </dependency>
-    <dependency>
-      <groupId>com.fasterxml.jackson.dataformat</groupId>
+      <groupId>tools.jackson.dataformat</groupId>
       <artifactId>jackson-dataformat-properties</artifactId>
       <version>${jackson.version}</version>
     </dependency>
     <dependency>
-      <groupId>com.fasterxml.jackson.dataformat</groupId>
+      <groupId>tools.jackson.dataformat</groupId>
       <artifactId>jackson-dataformat-yaml</artifactId>
       <version>${jackson.version}</version>
     </dependency>
@@ -138,7 +139,7 @@
     <dependency>
       <groupId>io.rest-assured</groupId>
       <artifactId>rest-assured</artifactId>
-      <version>6.3.0</version>
+      <version>6.0.1</version>
       <exclusions>
         <exclusion>
           <groupId>com.sun.xml.bind</groupId>
@@ -151,6 +152,13 @@
       </exclusions>
       <scope>test</scope>
     </dependency>
+    <dependency>
+      <groupId>io.rest-assured</groupId>
+      <artifactId>json-path-jayway</artifactId>
+      <version>7.0.1</version>
+      <scope>test</scope>
+    </dependency>
+
     <dependency>
       <groupId>io.vertx</groupId>
       <artifactId>vertx-junit5</artifactId>
@@ -214,7 +222,7 @@
     <dependency>
       <groupId>org.awaitility</groupId>
       <artifactId>awaitility</artifactId>
-      <version>4.4.0</version>
+      <version>4.4.1</version>
       <scope>test</scope>
     </dependency>
   </dependencies>
@@ -243,7 +251,7 @@
       <plugin>
         <groupId>org.codehaus.mojo</groupId>
         <artifactId>versions-maven-plugin</artifactId>
-        <version>2.25.3</version>
+        <version>2.26.0</version>
         <executions>
           <execution>
             <id>display-plugin-updates</id>
@@ -305,7 +313,7 @@
       <plugin>
         <groupId>org.codehaus.mojo</groupId>
         <artifactId>build-helper-maven-plugin</artifactId>
-        <version>3.8.0</version>
+        <version>3.9.0</version>
         <executions>
           <execution>
             <phase>initialize</phase>
@@ -354,7 +362,6 @@
         <artifactId>spotbugs-maven-plugin</artifactId>
         <version>4.10.5.0</version>
         <configuration>
-          <fork>true</fork>
           <effort>Max</effort>
           <xmlOutput>true</xmlOutput>
           <excludeFilterFile>${basedir}/findbugsFilterFile.xml</excludeFilterFile>
@@ -401,7 +408,7 @@
           <dependency>
             <groupId>com.puppycrawl.tools</groupId>
             <artifactId>checkstyle</artifactId>
-            <version>14.4.0</version>
+            <version>14.5.0</version>
           </dependency>
         </dependencies>
       </plugin>
@@ -409,7 +416,7 @@
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-surefire-plugin</artifactId>
-        <version>3.6.1</version>
+        <version>3.7.0</version>
         <configuration>
           <forkCount>${forkCount}</forkCount>
           <reuseForks>true</reuseForks>
@@ -432,7 +439,7 @@
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-failsafe-plugin</artifactId>
-        <version>3.6.1</version>
+        <version>3.7.0</version>
         <executions>
           <execution>
             <goals>
@@ -517,7 +524,7 @@
       <plugin>
         <groupId>org.owasp</groupId>
         <artifactId>dependency-check-maven</artifactId>
-        <version>13.0.0</version>
+        <version>13.1.0</version>
         <configuration>
           <failBuildOnCVSS>8</failBuildOnCVSS>
           <failOnError>false</failOnError>
@@ -557,7 +564,7 @@ git         </configuration>
       <plugin>
         <groupId>org.codehaus.mojo</groupId>
         <artifactId>license-maven-plugin</artifactId>
-        <version>2.10.0</version>
+        <version>2.10.1</version>
         <executions>
           <execution>
             <id>download-licenses</id>

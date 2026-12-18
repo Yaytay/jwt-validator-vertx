@@ -17,7 +17,6 @@
 package uk.co.spudsoft.jwtvalidatorvertx;
 
 import com.google.common.base.Strings;
-import com.google.common.collect.ImmutableMap;
 import io.vertx.core.json.JsonObject;
 import java.nio.charset.StandardCharsets;
 import java.time.LocalDateTime;
@@ -26,6 +25,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Base64;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -106,7 +106,7 @@ public class Jwt {
    * @return a read-only map of the claims in the payload.
    */
   public Map<String, Object> getClaim() {
-    return ImmutableMap.copyOf(payload.getMap());
+    return new HashMap<>(payload.getMap());
   }
   
   /**

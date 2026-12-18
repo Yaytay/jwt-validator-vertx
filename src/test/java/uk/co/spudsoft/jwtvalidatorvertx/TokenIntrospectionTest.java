@@ -2,9 +2,9 @@ package uk.co.spudsoft.jwtvalidatorvertx;
 
 import uk.co.spudsoft.jwtvalidatorvertx.jdk.JdkJwksHandler;
 import uk.co.spudsoft.jwtvalidatorvertx.jdk.JdkTokenBuilder;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.node.ArrayNode;
-import com.fasterxml.jackson.databind.node.ObjectNode;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.node.ArrayNode;
+import tools.jackson.databind.node.ObjectNode;
 import com.google.common.cache.Cache;
 import com.google.common.collect.ImmutableMap;
 import io.vertx.core.Future;
@@ -110,7 +110,7 @@ public class TokenIntrospectionTest {
                 
                 List<String> audFromPayload = jwt.getAudience();
                 for (int i = 0; i < aud.size(); i++) {
-                  assertEquals(aud.get(i).textValue(), audFromPayload.get(i));
+                  assertEquals(aud.get(i).stringValue(), audFromPayload.get(i));
                 }
 
                 assertEquals("bob@", jwt.getClaim("email"));
